@@ -174,23 +174,25 @@ fn scope_and_limits_are_intersected() -> Result<(), NegotiationError> {
             .with_scope(scope),
         )
     };
+    use CapabilityScope as Scope;
+    // Distinct limits and scopes make each layer's contribution observable.
     let set = NegotiatedCapabilitySet::negotiate(&NegotiationRequest::new(
         offer(
             CapabilityOwner::Mcp,
-            CapabilityScope::READ | CapabilityScope::PROFILE,
-            ToolLimits::bounded(64, 256, 512, 32),
+            Scope::READ | Scope::MUTATE | Scope::CONTROL | Scope::PROFILE,
+            ToolLimits::bounded(16, 256, 512, 32),
         )?,
         offer(
             CapabilityOwner::Gateway,
-            CapabilityScope::READ,
-            ToolLimits::bounded(32, 128, 256, 16),
+            Scope::READ | Scope::MUTATE | Scope::CONTROL | Scope::RESEARCH,
+            ToolLimits::bounded(32, 64, 256, 16),
         )?,
         offer(
             CapabilityOwner::Producer,
-            CapabilityScope::READ,
-            ToolLimits::bounded(16, 64, 128, 8),
+            Scope::READ | Scope::MUTATE | Scope::PROFILE | Scope::RESEARCH,
+            ToolLimits::bounded(64, 128, 128, 8),
         )?,
-        CapabilityScope::READ | CapabilityScope::PROFILE,
+        Scope::READ | Scope::CONTROL | Scope::PROFILE | Scope::RESEARCH,
     ))?;
     let Some(operation) = set.available("example.read") else {
         return Err(NegotiationError::NoCompatibleOperations);
@@ -203,31 +205,26 @@ fn scope_and_limits_are_intersected() -> Result<(), NegotiationError> {
 #[test]
 fn duplicate_descriptors_with_conflicting_source_revisions_fail_negotiation()
 -> Result<(), NegotiationError> {
-    let mut gameplay_v999 = ToolCatalog::runtime_v3_gameplay();
-    gameplay_v999.revision = String::from("runtime-v999-gameplay-mcp");
-    let profiles = [ToolCatalog::runtime_v3_gameplay(), gameplay_v999];
-    let gateway = CapabilityLayer::from_catalog_for(CapabilityOwner::Gateway, &profiles[0])?;
-    let producer = CapabilityLayer::from_catalog_for(CapabilityOwner::Producer, &profiles[0])?;
+    for profile in [
+        ToolCatalog::runtime_v3_gameplay(),
+        ToolCatalog::game_information(),
+    ] {
+        let (gateway, producer) = composition_layers(std::slice::from_ref(&profile))?;
+        let mut conflicting = profile.clone();
+        conflicting.revision.push_str("-other");
+        let error = ToolCatalog::compose_profiles(
+            &[profile, conflicting],
+            gateway,
+            producer,
+            CapabilityScope::ALL,
+        )
+        .err();
 
-    assert!(matches!(
-        ToolCatalog::compose_profiles(&profiles, gateway, producer, CapabilityScope::ALL),
-        Err(NegotiationError::RevisionConflict { .. })
-    ));
-    Ok(())
-}
-
-#[test]
-fn game_information_profiles_with_conflicting_source_revisions_fail_negotiation()
--> Result<(), NegotiationError> {
-    let mut game_information_v999 = ToolCatalog::game_information();
-    game_information_v999.revision = String::from("game-information-query-v999-mcp");
-    let profiles = [ToolCatalog::game_information(), game_information_v999];
-    let gateway = CapabilityLayer::from_catalog_for(CapabilityOwner::Gateway, &profiles[0])?;
-    let producer = CapabilityLayer::from_catalog_for(CapabilityOwner::Producer, &profiles[0])?;
-
-    assert!(matches!(
-        ToolCatalog::compose_profiles(&profiles, gateway, producer, CapabilityScope::ALL),
-        Err(NegotiationError::RevisionConflict { .. })
-    ));
+        assert!(
+            matches!(&error, Some(NegotiationError::RevisionConflict { right, .. })
+                if right.ends_with("-other")),
+            "expected a source revision conflict, got {error:?}"
+        );
+    }
     Ok(())
 }
