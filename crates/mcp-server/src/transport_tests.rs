@@ -2,6 +2,7 @@
 #![allow(clippy::unwrap_used)] // Fail immediately if the control frame stops decoding.
 
 use super::{FrameCodec, FrameError, MAX_FRAME_BYTES};
+use crate::protocol::RequestId;
 
 const ACCEPTED_RECOVERY_FRAME: &str = concat!(
     r#"{"jsonrpc":"2.0","id":7,"method":"tools/call","params":{"#,
@@ -44,4 +45,17 @@ fn the_same_recovery_frame_with_one_envelope_member_is_accepted() {
         .unwrap()
         .unwrap();
     assert_eq!(request.method, "tools/call");
+}
+
+#[test]
+fn multibyte_frames_are_bounded_by_utf8_bytes() {
+    let frame = r#"{"jsonrpc":"2.0","id":"é界🚀","method":"ping"}"#;
+    let byte_len = frame.len();
+    let request = FrameCodec::decode(frame, byte_len).unwrap().unwrap();
+
+    assert_eq!(request.id, RequestId::String(String::from("é界🚀")));
+    assert_eq!(
+        FrameCodec::decode(frame, byte_len - 1),
+        Err(FrameError::TooLarge)
+    );
 }
