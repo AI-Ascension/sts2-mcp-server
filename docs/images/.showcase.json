@@ -1,0 +1,135 @@
+{
+ "evidence": {
+  "config_sha256": "06c33ba1e49aafdf8cd56813a9b1ac3c193bba6dc7d026f9adc9e6a12b142214",
+  "inputs": {
+   "description": "Thin MCP tool adapter that maps approved calls to the authenticated gateway API without bypassing it.",
+   "icon_sha256": "c253ef1a11804dbe72ecb31a98e8698b706f96c30cd930128a150ed11a54f8c3",
+   "language": "Rust",
+   "license": "MIT",
+   "override_sha256": null,
+   "owner": "AI-Ascension",
+   "repo": "sts2-mcp-server",
+   "topics": [
+    "ai-agents",
+    "ai-ascension",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "rust",
+    "slay-the-spire-2",
+    "tool-calling"
+   ],
+   "type": "workspace",
+   "visibility": "public"
+  },
+  "missing": [
+   "generation:docs/images/banner.png",
+   "generation:docs/images/card.svg",
+   "staged:docs/images/banner.png",
+   "staged:docs/images/card.svg"
+  ],
+  "outputs": {
+   "README.md": {
+    "sha256": "e7caef41ebca819eea6c3f7084bd57ecc97db20f4a6cce6bc065b4d9a4602d67"
+   },
+   "docs/images/banner.png": {
+    "sha256": "554660f28c21e36f5c2e7adef10ed67d9b24f3391ce8c653c4ab6ebff23f61d4"
+   },
+   "docs/images/card.svg": {
+    "sha256": "91dd041ae3d922a0cf631fc47d8bd17f01ba1ff192ca2e181473b79844c3e889"
+   }
+  },
+  "pending_jobs": false,
+  "scope": "recorded-outputs",
+  "version": 1
+ },
+ "outputs": {
+  "banner.png": {
+   "bytes": 45872,
+   "chips": [
+    {
+     "box": [
+      520,
+      257.9,
+      72.2,
+      38
+     ],
+     "kind": "key",
+     "source": "cli",
+     "text": "Rust"
+    },
+    {
+     "box": [
+      604.2,
+      257.9,
+      147.3,
+      38
+     ],
+     "kind": "attr",
+     "source": "cli",
+     "text": "CI workflows"
+    },
+    {
+     "box": [
+      763.5,
+      257.9,
+      143.9,
+      38
+     ],
+     "kind": "attr",
+     "source": "cli",
+     "text": "Build scripts"
+    }
+   ],
+   "fingerprint": "74db1edda7c0c99d1113aaf1e52b72ddadb65e3b206c44696a1f7d5b9f098bf2",
+   "icon_source": "cli",
+   "px": [
+    1280,
+    360
+   ],
+   "repository_id": 1354378057,
+   "scale": 1,
+   "sha256": "554660f28c21e36f5c2e7adef10ed67d9b24f3391ce8c653c4ab6ebff23f61d4",
+   "staged_description": {
+    "live_description_sha256": "2a8563a73e77a9071da7cad412331450cb4e0ed664443398b049347a1710225c",
+    "sha256": "1a6bf8bdc942f93782efe972564c1340b0116db6c368a401f5c9ed46dd264de3",
+    "text": "Manage Slay the Spire 2 MCP using its configuration files and documentation."
+   }
+  },
+  "card.svg": {
+   "bytes": 27993,
+   "fingerprint": "74db1edda7c0c99d1113aaf1e52b72ddadb65e3b206c44696a1f7d5b9f098bf2",
+   "repository_id": 1354378057,
+   "sha256": "91dd041ae3d922a0cf631fc47d8bd17f01ba1ff192ca2e181473b79844c3e889",
+   "staged_description": {
+    "live_description_sha256": "2a8563a73e77a9071da7cad412331450cb4e0ed664443398b049347a1710225c",
+    "sha256": "1a6bf8bdc942f93782efe972564c1340b0116db6c368a401f5c9ed46dd264de3",
+    "text": "Manage Slay the Spire 2 MCP using its configuration files and documentation."
+   }
+  }
+ },
+ "provenance": {
+  "fingerprint": "da8759637077807c65c0bc3c70f183b0aae0c77fdd36994949f2c1b1e8da94d2",
+  "first_run_at": "2026-11-30T15:11:09Z",
+  "last_changed_at": "2026-11-30T15:11:09Z",
+  "last_run_at": "2026-11-30T15:11:09Z",
+  "publisher": "CompleteTech LLC",
+  "run_count": 1,
+  "skill": "github-showcase-skill",
+  "skill_url": "https://github.com/CompleteTech-Skills/github-showcase-skill",
+  "skill_version": "1.0.0",
+  "standard": "ct-std-v1",
+  "surfaces": [
+   "README.md",
+   "docs/images/banner.png",
+   "docs/images/card.svg"
+  ],
+  "target": {
+   "id": "AI-Ascension/sts2-mcp-server",
+   "kind": "repo"
+  }
+ },
+ "schema": 1,
+ "skill_version": "1.0.0",
+ "standard": "ct-std-v1"
+}
